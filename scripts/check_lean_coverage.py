@@ -4,11 +4,13 @@
 
 The file list is `git ls-files '*.lean'`. There is no exclusion list. Every file must be:
   BUILT     its module .olean was produced by the lake build;
-  LAKEFILE  ./lakefile.lean, which Lake elaborates on every `lake` invocation;
+  LAKEFILE  ./lakefile.lean, which Lake elaborates on every `lake` invocation, or a nested
+            lakefile.lean (an archived package configuration), which Lake itself elaborates with
+            `lake translate-config toml` in a scratch copy; any configuration error FAILS;
   COMPILED  `lake env lean <file>` exits 0 with no `error:` and no `declaration uses 'sorry'`.
 Anything else FAILS, by name, with its first compiler messages. The full compiler output of each
 COMPILED file is written to cert-out/lean-files/<path>.log."""
-import os, re, subprocess, sys
+import os, re, shutil, subprocess, sys, tempfile
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 os.chdir(ROOT)
@@ -22,6 +24,24 @@ for f in files:
         counts["BUILT"] += 1; print(f"BUILT     {f}", flush=True); continue
     if f == "lakefile.lean":
         counts["LAKEFILE"] += 1; print(f"LAKEFILE  {f}", flush=True); continue
+    if os.path.basename(f) == "lakefile.lean":
+        # A package configuration is Lake DSL, which only Lake can elaborate (plain `lean`
+        # reports "elaboration function ... has not been implemented"). Lake elaborates it here.
+        with tempfile.TemporaryDirectory() as tmp:
+            shutil.copy(f, os.path.join(tmp, "lakefile.lean"))
+            shutil.copy("lean-toolchain", os.path.join(tmp, "lean-toolchain"))
+            p = subprocess.run(["lake", "translate-config", "toml", "out.toml"], cwd=tmp,
+                               capture_output=True, text=True)
+            ok = p.returncode == 0 and os.path.isfile(os.path.join(tmp, "out.toml"))
+        out = p.stdout + p.stderr
+        log = os.path.join(LOGDIR, f + ".log")
+        os.makedirs(os.path.dirname(log), exist_ok=True)
+        open(log, "w", encoding="utf-8").write(out + f"\n[exit {p.returncode}]\n")
+        if ok and not re.search(r"(^|\s)error:", out):
+            counts["LAKEFILE"] += 1; print(f"LAKEFILE  {f} (elaborated by lake translate-config)", flush=True); continue
+        fails.append(f)
+        print(f"FAIL      {f}\n  " + "\n  ".join(out.strip().splitlines()[:8]), flush=True)
+        continue
     p = subprocess.run(["lake", "env", "lean", f], capture_output=True, text=True)
     out = p.stdout + p.stderr
     log = os.path.join(LOGDIR, f + ".log")
