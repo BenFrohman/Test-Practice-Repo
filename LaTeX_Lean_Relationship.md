@@ -98,7 +98,7 @@ All future work will be clearly separated from the currently verified core and d
 
 ## 8. How to Navigate the Project
 
-- Start with `README.md` for build instructions (4.28.0 baseline locked for validation priority).
+- Start with `README.md` for build instructions (the toolchain is whatever `lean-toolchain` pins, currently `leanprover/lean4:v4.30.0-rc1`; 4.28.0 was the earlier baseline).
 - Read this file + `Blueprint.md` (especially the four living audit checklists, Source Fidelity section, and Clay Panel Audit Mode records).
 - Cross-reference the table in Section 3 with the May 31 2026 merged paper sections and the three source documents (now archived under `historical/docs/` for the Clay cleanup; they are the verbatim origin of the formalization but not required reading for a referee who uses this mapping + the Lean sources + Blueprint + the 8 visuals).
 - All novel symplectic tether material (the part that must be zero-sorry for Clay submission) is concentrated in `SymplecticTether.lean`, `ForMathlib/Projection.lean`, `TetheredLyapunov.lean` (analytic layer), `GlobalRegularity.lean` (assembly), and `PaperFormalization.lean` (narrative bridge).
