@@ -15,9 +15,11 @@ solve the Clay Millennium problem.** It proves that global regularity *follows f
 hypotheses, three classical and one open:
 
 * (KL)  `KatoLocalExistence ν`          — classical (Kato 1972), not formalized here;
-* (U)   `ClassicalUniqueness ν`         — classical, not formalized here;
+* (U)   `ClassicalUniqueness ν`         — **false as stated** (`not_classicalUniqueness`: the
+  pressure is not required to be periodic), so the main theorem below is vacuously true;
 * (BKM) `BealeKatoMajdaContinuation ν`  — classical (Beale–Kato–Majda 1984), not formalized here;
-* (TM)  `TetherMajorantInequality ν C κ''` — **open**; it is the analytic claim of the source.
+* (TM)  `TetherMajorantInequality ν C κ''` — the analytic claim of the source; it is false for
+  large shear data (see README.md; that refutation is not yet formalized).
 
 Main results:
 

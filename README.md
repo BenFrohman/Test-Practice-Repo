@@ -19,12 +19,28 @@ lists only `propext`, `Classical.choice` and `Quot.sound`.
 | name | hypothesis (a `Prop` passed as an argument) | status |
 |---|---|---|
 | (KL)  | `KatoLocalExistence ν`: every smooth, divergence-free, periodic `u₀` has a classical solution on some `[0, T)`, `T > 0` | classical (Kato 1972), not formalized |
-| (U)   | `ClassicalUniqueness ν`: classical solutions with the same `u(0)` agree where both exist | classical, not formalized |
+| (U)   | `ClassicalUniqueness ν`: classical solutions with the same `u(0)` agree where both exist | **false as stated, proved in Lean** (`not_classicalUniqueness`): the pressure is not required to be periodic |
 | (BKM) | `BealeKatoMajdaContinuation ν`: a classical solution on `[0, T)` with `sup_{t<T} ‖ω(t)‖_{L^∞} < ∞` extends past `T` | classical (Beale–Kato–Majda 1984), not formalized |
-| (TM)  | `TetherMajorantInequality ν C κ''`: along every classical solution there is a differentiable `M(t) ≥ ‖ω(t)‖_{L^∞}` with `M' ≤ C M² − κ'' M³` | **open**; this is the analytic claim of the source and is at least as strong as an a-priori bound on `‖ω‖_{L^∞}` |
+| (TM)  | `TetherMajorantInequality ν C κ''`: along every classical solution there is a differentiable `M(t) ≥ ‖ω(t)‖_{L^∞}` with `M' ≤ C M² − κ'' M³` | **false** for every `ν`, every `C` and every `κ'' > 0` (shear-flow counterexample below; not yet kernel-checked) |
 
 Then every smooth, divergence-free, periodic `u₀` generates a classical solution `(u, p)` of
 `∂ₜu + (u·∇)u + ∇p = νΔu`, `div u = 0` on `[0, ∞)`, and any two such solutions agree on `[0, ∞)`.
+
+**Because (U) is false as stated (and (TM) is false), the four hypotheses can never all hold, so
+this theorem is vacuously true and says nothing about Navier–Stokes.** It checks the logic of
+the continuation argument only.
+
+* **(U) is false (kernel-checked).** `IsClassicalSolutionOn` puts no condition on the pressure
+  beyond having partial derivatives. With the non-periodic pressure `p(t, x) = −x₁`, the
+  spatially constant flow `u(t, x) = t e₁` is a classical solution with `u(0) = 0`, like the
+  zero solution, but differs from it for `t > 0`
+  (`NavierStokes3D.linearPressure_isClassicalSolutionOn`, `NavierStokes3D.not_classicalUniqueness`).
+* **(TM) is false (proof on paper, not yet in Lean).** Take the exact shear solution
+  `u(t, x) = A e^{−4π²νt} sin(2πx₂) e₁`, `p = 0` (its convective term vanishes and
+  `∂ₜu = νΔu`). At `x = 0`, `‖ω(t, 0)‖ = 2πA e^{−4π²νt} ≥ L := 2πA e^{−4π²|ν|}` on `[0, 1)`.
+  If `M ≥ ‖ω‖` with `M' ≤ C M² − κ'' M³`, then once `L > 2C/κ''` we get `M' ≤ −κ'' M³/2`, so
+  `(M⁻²)' ≥ κ''` and `M(1/2)² ≤ 2/κ''`. Choosing `A` with `L² > 2/κ''` contradicts
+  `M(1/2) ≥ L`. A uniform majorant of this cubic type cannot hold for large data.
 
 The operators `div`, `curl`, `Δ`, `∇`, `(u·∇)` and the notion of classical solution are genuine
 definitions built from Mathlib's `fderiv`, `HasDerivAt` and `ContDiff` (`NS_Equations.lean`);
@@ -39,6 +55,9 @@ definitions built from Mathlib's `fderiv`, `HasDerivAt` and `ContDiff` (`NS_Equa
   `NonVacuity.lean` shows each of its five hypotheses is needed (models where the other four
   hold and the conclusion fails), and that they are jointly satisfiable.
 * `NavierStokes3D.zero_isClassicalSolutionOn`: `u = 0, p = 0` is a classical solution.
+* `FrohmanianTether.czc_3d_pos` and `FrohmanianTether.κ_pos` (formerly custom axioms) are now
+  theorems for the original placeholder `CalderonZygmundConstant3D = 1` and `κ = C_CZ(3)`; the
+  true Calderón–Zygmund constant is not computed anywhere.
 * Tether kernel `B_κ(ω; F, G) = −κ ∫_{𝕋³} ‖ω‖² ⟨Π_u δF/δω, Π_u δG/δω⟩ dx` (`SymplecticTether.lean`):
   it is **symmetric** in `(F, G)`; for `κ ≥ 0`, `B_κ(ω; F, F) ≤ 0`; under the named hypothesis
   (EG) `δH/δω = u` and `‖u‖²_{L²} ≠ 0`, `B_κ(ω; F, H) = 0` and `{F, H}_κ = {F, H}`.
