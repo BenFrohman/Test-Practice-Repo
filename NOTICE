@@ -1,7 +1,9 @@
-.
+NS_Millennium_Proof (Test-Practice-Repo)
 Copyright (c) 2026 Benjamin Stanley Frohman
 
 Licensed under the Apache License, Version 2.0 (see LICENSE).
+It depends on Lean 4 and Mathlib (Apache License 2.0), fetched at build time and not
+redistributed here.
 
 Author: Benjamin Stanley Frohman (ORCID: https://orcid.org/0009-0006-7068-3718)
 
