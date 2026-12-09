@@ -117,9 +117,11 @@ theorem laplacian_S (c : ℝ) (x : T3) :
 
 theorem vorticity_S_zero (c : ℝ) : vorticity (S c) 0 = (-(2 * π * c)) • e 2 := by
   simp only [vorticity, curl, partialDeriv_S, Cs, L1_e0, L1_e1, L1_e2, map_zero, mul_zero,
-    Real.cos_zero, mul_one, zero_mul, zero_smul]
+    Real.cos_zero, mul_one, zero_smul]
   simp [e]
   all_goals first
+    | ring
+    | (left; ring)
     | (congr 1; ring)
     | (ext j; fin_cases j <;> simp [e] <;> ring)
 
@@ -147,7 +149,8 @@ def shear (ν A : ℝ) : TimeDependentVelocity := fun t => S (amp ν A t)
 theorem shear_isClassicalSolutionOn (ν A T : ℝ) :
     IsClassicalSolutionOn ν (shear ν A) (fun _ _ => 0) T := by
   refine ⟨fun t _ => ⟨contDiff_S _, isPeriodic_S _, div_S _⟩, fun t _ x => ?_, fun x => ?_⟩
-  · have hgrad : gradient (fun _ : T3 => (0 : ℝ)) x = 0 := by simp [gradient, partialDeriv]
+  · have hgrad : NavierStokes3D.gradient (fun _ : T3 => (0 : ℝ)) x = 0 := by
+      simp [NavierStokes3D.gradient]
     simp only [shear]
     rw [laplacian_S, convective_S, hgrad]
     have h := HasDerivAt.smul_const
