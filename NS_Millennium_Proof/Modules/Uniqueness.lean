@@ -92,8 +92,10 @@ def S₀ : ArnoldSetting where
 theorem tetherKernel_S₀ (κ : ℝ) (F : Functional) : TetherKernel S₀ κ ω₀ F F = -κ := by
   have h10 : ⟪e 1, e 0⟫ = (0 : ℝ) := by
     first
-      | simp [e, EuclideanSpace.inner_single_left, EuclideanSpace.single_apply]
-      | simp [e, PiLp.inner_apply, Fin.sum_univ_three, EuclideanSpace.single_apply]
+      | (have h := orthonormal_iff_ite.mp (EuclideanSpace.basisFun (Fin 3) ℝ).orthonormal 1 0
+         simpa [e, EuclideanSpace.basisFun_apply] using h)
+      | simp [e, EuclideanSpace.inner_single_left, PiLp.single_apply]
+      | simp [e, PiLp.inner_apply, Fin.sum_univ_three, PiLp.single_apply]
       | simp [e]
   have hPi : ForMathlib.Pi_u (velocity_from_vorticity S₀ ω₀) (S₀.funcDeriv F ω₀) =
       fun _ => e 1 := by
@@ -101,9 +103,9 @@ theorem tetherKernel_S₀ (κ : ℝ) (F : Functional) : TetherKernel S₀ κ ω�
     simp [ForMathlib.Pi_u, NS.FrohmanianTether.Pi_u, velocity_from_vorticity, S₀, h10]
   have h11 : ⟪e 1, e 1⟫ = (1 : ℝ) := by
     first
-      | simp [e, EuclideanSpace.inner_single_left, EuclideanSpace.single_apply]
+      | simp [e, EuclideanSpace.inner_single_left, PiLp.single_apply]
       | (rw [real_inner_self_eq_norm_sq]; simp [e, EuclideanSpace.norm_single])
-      | simp [e, PiLp.inner_apply, Fin.sum_univ_three, EuclideanSpace.single_apply]
+      | simp [e, PiLp.inner_apply, Fin.sum_univ_three, PiLp.single_apply]
   have hω : ∀ x, ‖ω₀.val x‖ = 1 := fun x => by simp [ω₀, e]
   simp only [TetherKernel, hPi, hω, h11]
   simp [torusVolume, Measure.real, volume_cell]
