@@ -36,7 +36,8 @@ open NavierStokes3D
 
 namespace TetheredLyapunov
 
-/-- **(TM) Tethered majorant inequality** (open hypothesis). -/
+/-- **(TM) Tethered majorant inequality.** False for every `κ'' > 0`: see
+`TetherMajorantRefutation.not_tetherMajorantInequality`. -/
 def TetherMajorantInequality (ν C κ'' : ℝ) : Prop :=
   ∀ (u₀ : VelocityField), IsAdmissibleData u₀ → ∀ T > 0,
     ∀ (u : TimeDependentVelocity) (p : TimeDependentPressure),
