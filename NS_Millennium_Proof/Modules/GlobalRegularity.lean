@@ -19,7 +19,7 @@ hypotheses, three classical and one open:
   pressure is not required to be periodic), so the main theorem below is vacuously true;
 * (BKM) `BealeKatoMajdaContinuation ν`  — classical (Beale–Kato–Majda 1984), not formalized here;
 * (TM)  `TetherMajorantInequality ν C κ''` — the analytic claim of the source; it is false for
-  large shear data (see README.md; that refutation is not yet formalized).
+  large shear data (`TetherMajorantRefutation.not_tetherMajorantInequality`).
 
 Main results:
 

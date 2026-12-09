@@ -21,7 +21,7 @@ lists only `propext`, `Classical.choice` and `Quot.sound`.
 | (KL)  | `KatoLocalExistence ν`: every smooth, divergence-free, periodic `u₀` has a classical solution on some `[0, T)`, `T > 0` | classical (Kato 1972), not formalized |
 | (U)   | `ClassicalUniqueness ν`: classical solutions with the same `u(0)` agree where both exist | **false as stated, proved in Lean** (`not_classicalUniqueness`): the pressure is not required to be periodic |
 | (BKM) | `BealeKatoMajdaContinuation ν`: a classical solution on `[0, T)` with `sup_{t<T} ‖ω(t)‖_{L^∞} < ∞` extends past `T` | classical (Beale–Kato–Majda 1984), not formalized |
-| (TM)  | `TetherMajorantInequality ν C κ''`: along every classical solution there is a differentiable `M(t) ≥ ‖ω(t)‖_{L^∞}` with `M' ≤ C M² − κ'' M³` | **false** for every `ν`, every `C` and every `κ'' > 0` (shear-flow counterexample below; not yet kernel-checked) |
+| (TM)  | `TetherMajorantInequality ν C κ''`: along every classical solution there is a differentiable `M(t) ≥ ‖ω(t)‖_{L^∞}` with `M' ≤ C M² − κ'' M³` | **false** for every `ν`, every `C` and every `κ'' > 0`, **proved in Lean** (`TetherMajorantRefutation.not_tetherMajorantInequality`, shear-flow counterexample below) |
 
 Then every smooth, divergence-free, periodic `u₀` generates a classical solution `(u, p)` of
 `∂ₜu + (u·∇)u + ∇p = νΔu`, `div u = 0` on `[0, ∞)`, and any two such solutions agree on `[0, ∞)`.
@@ -35,7 +35,7 @@ the continuation argument only.
   spatially constant flow `u(t, x) = t e₁` is a classical solution with `u(0) = 0`, like the
   zero solution, but differs from it for `t > 0`
   (`NavierStokes3D.linearPressure_isClassicalSolutionOn`, `NavierStokes3D.not_classicalUniqueness`).
-* **(TM) is false (proof on paper, not yet in Lean).** Take the exact shear solution
+* **(TM) is false (kernel-checked, `TetherMajorantRefutation.lean`).** Take the exact shear solution
   `u(t, x) = A e^{−4π²νt} sin(2πx₂) e₁`, `p = 0` (its convective term vanishes and
   `∂ₜu = νΔu`). At `x = 0`, `‖ω(t, 0)‖ = 2πA e^{−4π²νt} ≥ L := 2πA e^{−4π²|ν|}` on `[0, 1)`.
   If `M ≥ ‖ω‖` with `M' ≤ C M² − κ'' M³`, then once `L > 2C/κ''` we get `M' ≤ −κ'' M³/2`, so
