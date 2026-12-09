@@ -1,7 +1,9 @@
 <!-- Copyright (c) 2026 Benjamin Stanley Frohman. Licensed under Apache-2.0. -->
 # NS_Millennium_Proof — conditional global regularity via the Frohmanian tether
 
-**Author:** Benjamin Stanley Frohman · **License:** Apache-2.0 (see `LICENSE`, `NOTICE`)
+[![Kernel certificate](https://github.com/BenFrohman/Test-Practice-Repo/actions/workflows/kernel-certificate.yml/badge.svg?branch=main)](https://github.com/BenFrohman/Test-Practice-Repo/actions/workflows/kernel-certificate.yml) [![Layout and headers](https://github.com/BenFrohman/Test-Practice-Repo/actions/workflows/layout.yml/badge.svg?branch=main)](https://github.com/BenFrohman/Test-Practice-Repo/actions/workflows/layout.yml) [![License: Apache-2.0](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](LICENSE) [![ORCID](https://img.shields.io/badge/ORCID-0009--0006--7068--3718-brightgreen.svg)](https://orcid.org/0009-0006-7068-3718)
+
+**Author:** [Benjamin Stanley Frohman](https://orcid.org/0009-0006-7068-3718) (ORCID 0009-0006-7068-3718) · **License:** Apache-2.0 (see `LICENSE`, `NOTICE` and `CITATION.cff`)
 
 **This repository does not prove global regularity of the 3D Navier–Stokes equations and does
 not solve the Clay Millennium problem.** It proves, in Lean 4 with Mathlib, that global
