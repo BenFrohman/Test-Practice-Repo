@@ -28,7 +28,8 @@ The three classical theorems used later are **not** proved here. They are stated
 hypotheses (`Prop`s) and passed explicitly as arguments wherever they are used:
 
 * `KatoLocalExistence ν` (Kato 1972; Leray 1934),
-* `ClassicalUniqueness ν` (uniqueness of classical solutions),
+* `ClassicalUniqueness ν` (uniqueness of classical solutions) — **false as stated** here,
+  because the pressure is not required to be periodic; see `not_classicalUniqueness`,
 * `BealeKatoMajdaContinuation ν` (Beale–Kato–Majda 1984, in the sup-norm form).
 -/
 
@@ -168,6 +169,47 @@ theorem zero_isClassicalSolutionOn (ν T : ℝ) :
   have hgrad : gradient (fun _ : T3 => (0 : ℝ)) x = 0 := by simp [gradient]
   rw [hlap, hconv, hgrad]
   simpa using hasDerivAt_const t (0 : EuclideanSpace ℝ (Fin 3))
+
+/-! ## (U) is false as stated: the pressure is not required to be periodic
+
+`IsClassicalSolutionOn` asks `u(t)` to be smooth, periodic and divergence-free, but puts no
+condition on the pressure `p(t)` beyond having partial derivatives. A spatially linear,
+non-periodic pressure `p(t, x) = -x₁` then drives the spatially constant flow
+`u(t, x) = t e₁`, which has the same initial velocity `0` as the zero solution. So the named
+hypothesis `ClassicalUniqueness ν` is **false for every `ν`**, and any theorem that takes it as
+an argument holds vacuously. (Classical uniqueness on `𝕋³` needs a periodic pressure.) -/
+
+/-- The spatially constant flow `u(t, x) = t e₁` with the non-periodic pressure
+`p(t, x) = -x₁` is a classical solution on every interval, for every `ν`. -/
+theorem linearPressure_isClassicalSolutionOn (ν T : ℝ) :
+    IsClassicalSolutionOn ν (fun t _ => t • e 0)
+      (fun _ x => -(EuclideanSpace.proj (0 : Fin 3) : T3 →L[ℝ] ℝ) x) T := by
+  set L : T3 →L[ℝ] ℝ := EuclideanSpace.proj (0 : Fin 3) with hL
+  refine ⟨fun t _ => ⟨contDiff_const, fun _ _ => rfl, fun x => by simp [div, partialDeriv]⟩,
+    fun t _ x => ?_, fun x => ?_⟩
+  · have hlap : laplacian (fun _ : T3 => t • e 0) x = 0 := by
+      simp [laplacian, partialDeriv]
+    have hconv : convective (fun _ : T3 => t • e 0) (fun _ => t • e 0) x = 0 := by
+      simp [convective]
+    have hf : ∀ y : T3, fderiv ℝ (fun x : T3 => -L x) y = -L := fun y =>
+      (L.hasFDerivAt.neg).fderiv
+    have hgrad : gradient (fun x : T3 => -L x) x = -e 0 := by
+      simp only [gradient, partialDeriv, hf]
+      simp [hL, e, Fin.sum_univ_three, EuclideanSpace.single_apply]
+    rw [hlap, hconv, hgrad]
+    simpa using (hasDerivAt_id t).smul_const (e 0)
+  · exact (continuous_id.smul continuous_const).continuousWithinAt
+
+/-- **Counterexample to (U).** For every `ν`, `ClassicalUniqueness ν` is false: the zero
+solution and `linearPressure_isClassicalSolutionOn` have the same initial velocity `0` but
+differ at `t = 1/2`. -/
+theorem not_classicalUniqueness (ν : ℝ) : ¬ ClassicalUniqueness ν := by
+  intro hU
+  have h := hU _ _ _ _ 1 1 (linearPressure_isClassicalSolutionOn ν 1)
+    (zero_isClassicalSolutionOn ν 1) (by funext x; simp) (1 / 2) (by norm_num) (by norm_num)
+    (by norm_num)
+  have h0 := congrArg (fun v : VelocityField => v 0 (0 : Fin 3)) h
+  simp [e] at h0
 
 end
 

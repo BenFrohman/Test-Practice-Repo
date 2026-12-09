@@ -128,6 +128,32 @@ theorem tetheredBracket_self (F : Functional) (ω : CoadjointOrbit) :
     TetheredBracket S κ F F ω = TetherKernel S κ ω F F := by
   simp [TetheredBracket, classicalBracket_self]
 
+/-! ## The original fixed constants, with their positivity proved
+
+The earlier file fixed `CalderonZygmundConstant3D := 1` and `κ := CalderonZygmundConstant3D`,
+and assumed `czc_3d_pos` and `κ_pos` as custom axioms. With those definitions both facts are
+theorems. The value `1` is the original placeholder, not a computed Calderón–Zygmund constant;
+every result above holds for an arbitrary `κ` (with `0 ≤ κ` where stated), so in particular for
+this one. -/
+
+/-- The original placeholder value of the 3D Calderón–Zygmund constant. -/
+def CalderonZygmundConstant3D : ℝ := 1
+
+/-- The original fixed tether strength `κ = C_CZ(3)`. -/
+def tetherStrength : ℝ := CalderonZygmundConstant3D
+
+/-- Formerly the custom axiom `czc_3d_pos`; now proved. -/
+theorem czc_3d_pos : 0 < CalderonZygmundConstant3D := by
+  simp [CalderonZygmundConstant3D]
+
+/-- Formerly the custom axiom `κ_pos`; now proved for the fixed strength `κ = C_CZ(3)`. -/
+theorem κ_pos : 0 < tetherStrength := czc_3d_pos
+
+/-- (C3) for the original fixed strength: `B_κ(ω; F, F) ≤ 0` with `κ = C_CZ(3)`. -/
+theorem tetherKernel_feedback_tetherStrength (S : ArnoldSetting) :
+    ProducesControllableNegativeFeedback (TetherKernel S tetherStrength) :=
+  tetherKernel_feedback S tetherStrength κ_pos.le
+
 end
 
 notation "𝔉𝕋" => TetheredBracket
