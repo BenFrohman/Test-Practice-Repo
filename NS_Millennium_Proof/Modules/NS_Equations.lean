@@ -187,17 +187,20 @@ theorem linearPressure_isClassicalSolutionOn (ν T : ℝ) :
   set L : T3 →L[ℝ] ℝ := EuclideanSpace.proj (0 : Fin 3) with hL
   refine ⟨fun t _ => ⟨contDiff_const, fun _ _ => rfl, fun x => by simp [div, partialDeriv]⟩,
     fun t _ x => ?_, fun x => ?_⟩
-  · have hlap : laplacian (fun _ : T3 => t • e 0) x = 0 := by
-      simp [laplacian, partialDeriv]
+  · have hc : ∀ i, partialDeriv i (fun _ : T3 => t • e 0) = fun _ => 0 := fun i => by
+      funext y; simp [partialDeriv]
+    have hlap : laplacian (fun _ : T3 => t • e 0) x = 0 := by
+      simp only [laplacian, hc, partialDeriv_zero, Finset.sum_const_zero]
     have hconv : convective (fun _ : T3 => t • e 0) (fun _ => t • e 0) x = 0 := by
       simp [convective]
     have hf : ∀ y : T3, fderiv ℝ (fun x : T3 => -L x) y = -L := fun y =>
       (L.hasFDerivAt.neg).fderiv
     have hgrad : gradient (fun x : T3 => -L x) x = -e 0 := by
       simp only [gradient, partialDeriv, hf]
-      simp [hL, e, Fin.sum_univ_three, EuclideanSpace.single_apply]
+      simp [hL, e]
     rw [hlap, hconv, hgrad]
-    simpa using (hasDerivAt_id t).smul_const (e 0)
+    have hd := HasDerivAt.smul_const (hasDerivAt_id' t) (e 0)
+    simpa using hd
   · exact (continuous_id.smul continuous_const).continuousWithinAt
 
 /-- **Counterexample to (U).** For every `ν`, `ClassicalUniqueness ν` is false: the zero
