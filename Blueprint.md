@@ -371,9 +371,15 @@ with special attention to the distinction between the classical black-box infras
 the novel geometric contribution (the Frohmanian Symplectic Tether + 5-step canonicity +
 explicit Jacobi identity on test functionals F_p).
 
-### Current Toolchain Pin and Its Validation Consequences (Policy Finalized May 2026)
+### Toolchain Pin and Its Validation Consequences (policy of May 2026; the pin has since changed)
 
-The project is deliberately kept on `leanprover/lean4:v4.28.0` + matching Mathlib v4.28.0 +
+> **Update (2026-12-09):** this repository is currently pinned to `leanprover/lean4:v4.30.0-rc1` with
+> Mathlib `v4.30.0-rc1` (see `lean-toolchain`, `lakefile.lean` and `lake-manifest.json`; CI builds with
+> exactly that pin). The statements below that mention `v4.28.0` record the May 2026 policy,
+> when the project was on v4.28.0 (with ProofWidgets v0.0.59). They are historical and are not
+> the current pin.
+
+As of May 2026 the project was deliberately kept on `leanprover/lean4:v4.28.0` + matching Mathlib v4.28.0 +
 ProofWidgets v0.0.59.
 
 **EMERGENCY RECOVERY (2026-05-31, user command "Fix this ASAP")**:
@@ -500,7 +506,7 @@ the "unique proof confirmation" property the user has repeatedly requested.
   documents, with no hidden circularity, no ad-hoc choices, and no implementation trickery
   that misleads about what the theorem statement actually means.
 - Requires:
-  - The novel geometry (SymplecticTether) to be free of native evaluation on the 4.28.0 pin.
+  - The novel geometry (SymplecticTether) to be free of native evaluation (on the 4.28.0 pin when this was written; the current pin is v4.30.0-rc1).
   - The independent majorant construction and the non-circular continuation argument
     (TetheredLyapunov) to be free of native evaluation.
   - A trusted "challenge file" containing the exact theorem statements we intend to prove
@@ -545,7 +551,7 @@ reaches the gold-standard level.
 
 ### Action Items (living)
 
-- Keep the project on v4.28.0 (user decision).
+- Keep the project on its pinned toolchain (v4.28.0 when this was written; the current pin is v4.30.0-rc1, see `lean-toolchain`).
 - Ensure that once a sub-step in the Jacobi crack or the differential inequality is filled
   with explicit algebra, the resulting reasoning contains no native evaluation.
 - Add `#print axioms` commands (already done in GlobalRegularity.lean; add them to
